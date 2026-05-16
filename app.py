@@ -1,0 +1,17 @@
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import socket
+
+class PotatoHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        hostname = socket.gethostname() # This gets the Kubernetes Pod ID
+        self.send_response(200)
+        self.send_header('Content-type', 'text/plain')
+        self.end_headers()
+        message = f"Behold! A highly available Potato.\nServed by Pod: {hostname}\n"
+        self.wfile.write(message.encode('utf-8'))
+
+if __name__ == '__main__':
+    server_address = ('0.0.0.0', 8080)
+    httpd = HTTPServer(server_address, PotatoHandler)
+    print("HA Potato server is listening on port 8080...")
+    httpd.serve_forever()
