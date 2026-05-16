@@ -1,15 +1,15 @@
-# Start with a tiny Python base image
+# Imagem pequena Python
 FROM python:3.9-alpine
 
-# Set the working directory inside the container
+# Work directory dentro do container
 WORKDIR /app
 
-# Copy our app code into the container
+# Copiar o arquivo de requisitos e instalar as dependências
 COPY app.py .
 
-# Expose the port the app runs on
+# Expor a porta que a aplicação irá rodar
 EXPOSE 8080
 
 
-# The command to run when the container starts
+# O comando para rodar a aplicação
 CMD ["python", "app.py"]

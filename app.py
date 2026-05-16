@@ -3,7 +3,7 @@ import socket
 
 class PotatoHandler(BaseHTTPRequestHandler):
     def do_GET(self):
-        hostname = socket.gethostname() # This gets the Kubernetes Pod ID
+        hostname = socket.gethostname() # Aqui pegamos o nome do host para mostrar qual pod está servindo a requisição
         self.send_response(200)
         self.send_header('Content-type', 'text/plain')
         self.end_headers()

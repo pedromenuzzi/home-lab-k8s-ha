@@ -14,7 +14,6 @@ spec:
     spec:
       containers:
       - name: my-app-container
-        image: my-app:v1
-        imagePullPolicy: IfNotPresent
+        image: pedrinho2000/my-app:v1 # Sim! Eu era uma criança quando criei essa conta docker!
         ports:
         - containerPort: 8080
