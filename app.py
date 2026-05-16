@@ -15,3 +15,5 @@ if __name__ == '__main__':
     httpd = HTTPServer(server_address, PotatoHandler)
     print("HA Potato server is listening on port 8080...")
     httpd.serve_forever()
+
+# Comentário apenas para fazer merge e rodar o workflow do GitHub Actions, que irá construir a imagem e subir para o Docker Hub.
